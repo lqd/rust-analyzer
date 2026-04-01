@@ -425,9 +425,9 @@ fn receiver_is_dispatchable<'db>(
 
     let meta_sized_did = lang_items.MetaSized;
 
-    // TODO: This is for supporting dyn compatibility for toolchains doesn't contain `MetaSized`
-    // trait. Uncomment and short circuit here once `MINIMUM_SUPPORTED_TOOLCHAIN_VERSION`
-    // become > 1.88.0
+    // TODO: This is for supporting dyn compatibility for toolchains that don't contain the
+    // `MetaSized` trait. Uncomment and short circuit here once
+    // `MINIMUM_SUPPORTED_TOOLCHAIN_VERSION` becomes > 1.88.0
     //
     // let Some(meta_sized_did) = meta_sized_did else {
     //     return false;
