@@ -1591,7 +1591,7 @@ impl<'db> Interner for DbInterner<'db> {
             SolverTraitLangItem::Iterator => lang_items.Iterator,
             SolverTraitLangItem::PointeeTrait => lang_items.PointeeTrait,
             SolverTraitLangItem::Sized => lang_items.Sized,
-            SolverTraitLangItem::MetaSized => lang_items.MetaSized,
+            SolverTraitLangItem::MetaSized => lang_items.SizeOfVal,
             SolverTraitLangItem::PointeeSized => lang_items.PointeeSized,
             SolverTraitLangItem::TransmuteTrait => lang_items.TransmuteTrait,
             SolverTraitLangItem::Tuple => lang_items.Tuple,

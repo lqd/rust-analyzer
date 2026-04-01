@@ -423,13 +423,16 @@ fn receiver_is_dispatchable<'db>(
         return false;
     };
 
-    let meta_sized_did = lang_items.MetaSized;
+    // `MetaSized`, introduced in 1.89, was renamed to `SizeOfVal` during 1.96. We use it as a
+    // fallback to support older toolchains, and that can be removed once
+    // `MINIMUM_SUPPORTED_TOOLCHAIN_VERSION` becomes > 1.96.0.
+    let size_of_val_did = lang_items.SizeOfVal.or(lang_items.MetaSized);
 
     // TODO: This is for supporting dyn compatibility for toolchains that don't contain the
-    // `MetaSized` trait. Uncomment and short circuit here once
+    // `MetaSized/SizeOfVal` trait. Uncomment and short circuit here once
     // `MINIMUM_SUPPORTED_TOOLCHAIN_VERSION` becomes > 1.88.0
     //
-    // let Some(meta_sized_did) = meta_sized_did else {
+    // let Some(size_of_val_did) = size_of_val_did else {
     //     return false;
     // };
 
@@ -452,7 +455,7 @@ fn receiver_is_dispatchable<'db>(
         });
         let trait_predicate = TraitRef::new_from_args(interner, trait_.into(), args);
 
-        let meta_sized_predicate = meta_sized_did
+        let size_of_val_predicate = size_of_val_did
             .map(|did| TraitRef::new(interner, did.into(), [unsized_self_ty]).upcast(interner));
 
         ParamEnv {
@@ -461,7 +464,7 @@ fn receiver_is_dispatchable<'db>(
                 generic_predicates
                     .iter_identity_copied()
                     .chain([unsize_predicate.upcast(interner), trait_predicate.upcast(interner)])
-                    .chain(meta_sized_predicate),
+                    .chain(size_of_val_predicate),
             ),
         }
     };

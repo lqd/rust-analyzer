@@ -702,7 +702,9 @@ impl<'db, 'a> TyLoweringContext<'db, 'a> {
         ignore_bindings: bool,
     ) -> impl Iterator<Item = (Clause<'db>, GenericPredicateSource)> + use<'b, 'a, 'db> {
         let interner = self.interner;
-        let meta_sized = self.lang_items.MetaSized;
+        // TODO: `SizeOfVal` used to be named `MetaSized`. The fallback below can be removed once
+        // `MINIMUM_SUPPORTED_TOOLCHAIN_VERSION` becomes > 1.96.0.
+        let size_of_val = self.lang_items.SizeOfVal.or(self.lang_items.MetaSized);
         let pointee_sized = self.lang_items.PointeeSized;
         let mut assoc_bounds = None;
         let mut clause = None;
@@ -712,7 +714,7 @@ impl<'db, 'a> TyLoweringContext<'db, 'a> {
                 if let Some((trait_ref, mut ctx)) = self.lower_trait_ref_from_path(path, self_ty) {
                     // FIXME(sized-hierarchy): Remove this bound modifications once we have implemented
                     // sized-hierarchy correctly.
-                    if meta_sized.is_some_and(|it| it == trait_ref.def_id.0) {
+                    if size_of_val.is_some_and(|it| it == trait_ref.def_id.0) {
                         // Ignore this bound
                     } else if pointee_sized.is_some_and(|it| it == trait_ref.def_id.0) {
                         // Regard this as `?Sized` bound
