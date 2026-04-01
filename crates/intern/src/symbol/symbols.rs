@@ -451,7 +451,10 @@ define_symbols! {
     shr,
     simd,
     sized,
+    // TODO: `meta_sized` was renamed to `size_of_val`, and can be removed once
+    // `MINIMUM_SUPPORTED_TOOLCHAIN_VERSION` becomes > 1.96.0
     meta_sized,
+    size_of_val,
     pointee_sized,
     skip,
     slice_len_fn,

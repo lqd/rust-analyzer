@@ -298,7 +298,11 @@ macro_rules! language_item_table {
 language_item_table! { LangItems =>
 //  Variant name,            Name,                     Target;
     Sized,                   sym::sized,               TraitId;
+    /// Note that `MetaSized` was renamed to `SizeOfVal`, so this lang item will be eventually
+    /// removed.
+    // TODO: remove this lang item once `MINIMUM_SUPPORTED_TOOLCHAIN_VERSION` becomes > 1.96.0
     MetaSized,               sym::meta_sized,          TraitId;
+    SizeOfVal,               sym::size_of_val,         TraitId;
     PointeeSized,            sym::pointee_sized,       TraitId;
     Unsize,                  sym::unsize,              TraitId;
     /// Trait injected by `#[derive(PartialEq)]`, (i.e. "Partial EQ").
