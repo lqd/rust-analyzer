@@ -92,17 +92,17 @@ pub mod marker {
     #[rustc_coinductive]
     pub trait PointeeSized {}
 
-    #[lang = "meta_sized"]
+    #[lang = "size_of_val"]
     #[fundamental]
     #[rustc_specialization_trait]
     #[rustc_coinductive]
-    pub trait MetaSized: PointeeSized {}
+    pub trait SizeOfVal: PointeeSized {}
 
     #[lang = "sized"]
     #[fundamental]
     #[rustc_specialization_trait]
     #[rustc_coinductive]
-    pub trait Sized: MetaSized {}
+    pub trait Sized: SizeOfVal {}
     // endregion:sized
 
     // region:send
