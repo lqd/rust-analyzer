@@ -397,11 +397,11 @@ pub fn sizedness_constraint_for_ty<'db>(
         Str | Slice(..) | Dynamic(_, _) => match sizedness {
             // Never `Sized`
             SizedTraitKind::Sized => Some(ty),
-            // Always `MetaSized`
+            // Always `SizeOfVal`
             SizedTraitKind::MetaSized => None,
         },
 
-        // Maybe `Sized` or `MetaSized`
+        // Maybe `Sized` or `SizeOfVal`
         Param(..) | Alias(..) | Error(_) => Some(ty),
 
         // We cannot instantiate the binder, so just return the *original* type back,
@@ -411,7 +411,7 @@ pub fn sizedness_constraint_for_ty<'db>(
             sizedness_constraint_for_ty(interner, sizedness, inner_ty.skip_binder()).map(|_| ty)
         }
 
-        // Never `MetaSized` or `Sized`
+        // Never `SizeOfVal` or `Sized`
         Foreign(..) => Some(ty),
 
         // Recursive cases
@@ -647,7 +647,7 @@ pub fn sizedness_fast_path<'db>(
     predicate: Predicate<'db>,
     param_env: ParamEnv<'db>,
 ) -> bool {
-    // Proving `Sized`/`MetaSized`, very often on "obviously sized" types like
+    // Proving `Sized`/`SizeOfVal`, very often on "obviously sized" types like
     // `&T`, accounts for about 60% percentage of the predicates we have to prove. No need to
     // canonicalize and all that for such cases.
     if let PredicateKind::Clause(ClauseKind::Trait(trait_pred)) = predicate.kind().skip_binder()

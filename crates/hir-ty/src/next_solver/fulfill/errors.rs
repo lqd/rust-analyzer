@@ -703,9 +703,9 @@ mod wf {
             def_id: SolverDefId,
             args: GenericArgs<'db>,
         ) -> PredicateObligations<'db> {
-            // PERF: `Sized`'s predicates include `MetaSized`, but both are compiler implemented marker
-            // traits, so `MetaSized` will always be WF if `Sized` is WF and vice-versa. Determining
-            // the nominal obligations of `Sized` would in-effect just elaborate `MetaSized` and make
+            // PERF: `Sized`'s predicates include `SizeOfVal`, but both are compiler implemented marker
+            // traits, so `SizeOfVal` will always be WF if `Sized` is WF and vice-versa. Determining
+            // the nominal obligations of `Sized` would in-effect just elaborate `SizeOfVal` and make
             // the compiler do a bunch of work needlessly.
             if let SolverDefId::TraitId(def_id) = def_id
                 && self.interner().is_trait_lang_item(def_id.into(), SolverTraitLangItem::Sized)
